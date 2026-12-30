@@ -215,6 +215,7 @@ namespace UPTECH
         public interface IAbdoHost
         {
             string ImportWord();
+            string GetLatestRelease();
             string DownloadAndRunUpdate(string url);
         }
 
@@ -222,6 +223,17 @@ namespace UPTECH
         [ClassInterface(ClassInterfaceType.None)]
         public sealed class AbdoHost : IAbdoHost
         {
+            public string GetLatestRelease()
+            {
+                using (var client = new System.Net.WebClient())
+                {
+                    client.Headers[System.Net.HttpRequestHeader.UserAgent] = "UPTECH-Updater";
+                    client.Headers[System.Net.HttpRequestHeader.Accept] = "application/vnd.github+json";
+                    return client.DownloadString(
+                        "https://api.github.com/repos/abdelnoraissani/UPTECH/releases/latest");
+                }
+            }
+
             public string DownloadAndRunUpdate(string url)
             {
                 const string prefix = "https://github.com/abdelnoraissani/UPTECH/releases/download/";
