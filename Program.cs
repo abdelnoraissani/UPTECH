@@ -212,15 +212,41 @@ namespace UPTECH
 
     [ComVisible(true)]
     [InterfaceType(ComInterfaceType.InterfaceIsIDispatch)]
-    public interface IAbdoHost
+        public interface IAbdoHost
         {
             string ImportWord();
+            string DownloadAndRunUpdate(string url);
         }
 
         [ComVisible(true)]
         [ClassInterface(ClassInterfaceType.None)]
         public sealed class AbdoHost : IAbdoHost
         {
+            public string DownloadAndRunUpdate(string url)
+            {
+                const string prefix = "https://github.com/abdelnoraissani/UPTECH/releases/download/";
+                if (String.IsNullOrWhiteSpace(url) || !url.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("رابط التحديث غير موثوق.");
+                string updatePath = Path.Combine(Path.GetTempPath(), "UPTECH-Setup-latest.exe");
+                new System.Threading.Thread(() =>
+                {
+                    try
+                    {
+                        using (var client = new System.Net.WebClient())
+                            client.DownloadFile(url, updatePath);
+                        Process.Start(new ProcessStartInfo(updatePath) { UseShellExecute = true });
+                        System.Threading.Thread.Sleep(1200);
+                        Environment.Exit(0);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("تعذر تنزيل التحديث:\r\n" + ex.Message,
+                            "UPTECH", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }) { IsBackground = true }.Start();
+                return "started";
+            }
+
             public string ImportWord()
             {
                 using (OpenFileDialog dlg = new OpenFileDialog())
