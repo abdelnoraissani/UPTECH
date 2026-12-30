@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": "UPTECH",
   "download": "https://github.com/abdelnoraissani/UPTECH/releases/latest",
-  "releaseNotes": "تدقيق أمني ومنع بيع كمية أكبر من المخزون"
+  "releaseNotes": "إصلاح تحميل المواد الجاهزة، ومنع تجاوز المخزون، وحفظ البيع/حذف الفاتورة بشكل ذري آمن"
 }
