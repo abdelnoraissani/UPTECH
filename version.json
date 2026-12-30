@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": "UPTECH",
   "download": "https://github.com/abdelnoraissani/UPTECH/releases/latest",
-  "releaseNotes": "إصلاح التحقق من التحديثات عبر اتصال Windows المباشر"
+  "releaseNotes": "تدقيق أمني ومنع بيع كمية أكبر من المخزون"
 }
