@@ -1,0 +1,9 @@
+dist/
+UPTECH-Offline-Setup/
+UPTECH-Offline-Setup.zip
+UPTECH-Setup.exe
+pkg/
+*.exe
+*.zip
+*.lnk
+__pycache__/

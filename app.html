@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UPTECH — إدارة السوبيرات</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="auth" class="auth-screen">
+  <div class="auth-card">
+    <img src="assets/uptech-logo.svg" alt="UPTECH" class="auth-logo">
+    <p class="auth-kicker">نظام تسيير السوبيرات</p>
+    <h1 id="authTitle">تسجيل الدخول</h1>
+    <p id="authHint" class="muted">أدخل بيانات حسابك للوصول إلى المتجر.</p>
+    <form id="authForm">
+      <label>اسم المستخدم<input id="authUser" autocomplete="username" required></label>
+      <label>كلمة المرور<input id="authPass" type="password" autocomplete="current-password" required></label>
+      <label id="authConfirmWrap" class="hidden">تأكيد كلمة المرور<input id="authConfirm" type="password"></label>
+      <button class="btn primary auth-submit" type="button" onclick="authSubmit(event)">دخول إلى UPTECH</button>
+    </form>
+    <button id="authToggle" class="auth-link" type="button">إنشاء حساب جديد</button>
+    <p id="authError" class="auth-error"></p>
+  </div>
+</section>
+<div class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><img src="assets/uptech-logo.svg" alt="UPTECH"><span>إدارة السوبيرات الذكية</span></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">⌂ <span>الرئيسية</span></button>
+      <button class="nav" data-page="pos">▣ <span>نقطة البيع</span></button>
+      <button class="nav" data-page="products">▤ <span>المنتجات والمخزون</span></button>
+      <button class="nav" data-page="sales">◷ <span>المبيعات</span></button>
+      <button class="nav" data-page="suppliers">♧ <span>الموردون</span></button>
+      <button class="nav" data-page="reports">▥ <span>التقارير</span></button>
+      <button class="nav" data-page="settings">⚙ <span>الإعدادات</span></button>
+      <button class="nav" data-page="guide">? <span>دليل الاستخدام</span></button>
+    </nav>
+    <div class="side-foot"><span class="dot"></span> قاعدة محلية آمنة<br><small>UPTECH v1.0</small></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">نظام تسيير احترافي</p><h1 id="pageTitle">لوحة القيادة</h1></div>
+      <div class="head-actions"><span id="clock"></span><button class="icon-btn" id="backupBtn">نسخة احتياطية</button><button class="icon-btn" id="logoutBtn">خروج</button><button class="avatar" id="userAvatar">م</button></div>
+    </header>
+    <section id="content"></section>
+  </main>
+</div>
+<dialog id="guideDialog" class="guide-dialog">
+  <div class="guide-head"><div><p class="eyebrow">مرحبًا بك في UPTECH</p><h2>دليل الاستخدام الكامل</h2><p class="muted">خطوات بسيطة لتسيير السوبيرات باحترافية.</p></div><button class="close" onclick="closeGuide()">×</button></div>
+  <div class="guide-grid">
+    <article class="guide-step"><div class="guide-art art-login"><span>1</span><div class="mini-logo">UPTECH</div><i>اسم المستخدم</i><i>••••••••</i><b>دخول</b></div><h3>إنشاء الحساب</h3><p>أنشئ حسابًا محليًا. يسمح البرنامج بحسابين فقط، وكلاهما يشترك في نفس المخزون.</p></article>
+    <article class="guide-step"><div class="guide-art art-stock"><span>2</span><div class="mini-row">سميد رقيق <b>تعديل</b></div><div class="mini-row">زيت المائدة <b>تعديل</b></div><div class="mini-row">قهوة <b>تعديل</b></div></div><h3>إدخال المخزون</h3><p>افتح المنتجات والمخزون، ثم أدخل الكمية وسعر الشراء وسعر البيع لكل مادة.</p></article>
+    <article class="guide-step"><div class="guide-art art-scan"><span>3</span><div class="scan-box">▥ <strong>123456789</strong></div><div class="scan-line"></div><small>صوت المسح ✓</small></div><h3>قارئ الباركود</h3><p>افتح إضافة منتج أو نقطة البيع ووجّه القارئ إلى الخانة. يعمل قارئ USB كلوحة مفاتيح.</p></article>
+    <article class="guide-step"><div class="guide-art art-pos"><span>4</span><div class="mini-cart">الفاتورة الحالية<strong>مقرونة × 2</strong><strong>المجموع: 300 دج</strong></div><b>تأكيد البيع</b></div><h3>نقطة البيع</h3><p>امسح المنتجات، راجع الفاتورة، ثم اضغط تأكيد البيع. تُنقص الكمية تلقائيًا وتُحفظ الفاتورة.</p></article>
+    <article class="guide-step"><div class="guide-art art-report"><span>5</span><div class="bars"><i></i><i></i><i></i><i></i></div><strong>صافي الربح</strong><small>آخر 24 ساعة</small></div><h3>التقارير والمبيعات</h3><p>راجع كل المبيعات بالتاريخ والساعة، رقم الفاتورة، الكاشير، المجموع وصافي الربح.</p></article>
+    <article class="guide-step"><div class="guide-art art-backup"><span>6</span><div class="backup-icon">↥</div><strong>نسخة احتياطية</strong><small>تصدير واسترجاع</small></div><h3>حماية البيانات</h3><p>من الإعدادات صدّر نسخة احتياطية بانتظام، ويمكنك استرجاعها عند نقل البرنامج أو تغيير الجهاز.</p></article>
+  </div>
+  <div class="guide-footer"><label><input id="guideAgain" type="checkbox"> إظهار الدليل عند كل تشغيل</label><button class="btn primary" onclick="closeGuide()">ابدأ استخدام UPTECH</button></div>
+</dialog>
+<dialog id="productDialog"><form method="dialog" id="productForm"><div class="dialog-head"><h2 id="productDialogTitle">إضافة منتج</h2><button type="button" class="close" onclick="$('#productDialog').close()">×</button></div>
+  <div class="form-grid"><label>اسم المنتج<input id="pName" required></label><label>الباركود — امسح هنا<input id="pBarcode" autofocus autocomplete="off" onkeydown="barcodeProductKey(event)"><small class="field-help">وجّه الماسح إلى هذه الخانة؛ يعمل كلوحة مفاتيح.</small></label><label>التصنيف<input id="pCategory" value="عام"></label><label>سعر البيع<input id="pPrice" type="number" min="0" step=".01" required></label><label>سعر الشراء<input id="pCost" type="number" min="0" step=".01"></label><label>الكمية<input id="pQty" type="number" min="0" step=".01" value="0"></label><label>حد التنبيه<input id="pMin" type="number" min="0" value="5"></label></div>
+  <div class="dialog-actions"><button type="button" value="cancel" class="btn ghost" onclick="$('#productDialog').close()">إلغاء</button><button type="button" class="btn primary" onclick="saveProduct()">حفظ المنتج</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</body></html>
