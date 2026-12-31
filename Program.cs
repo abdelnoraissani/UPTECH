@@ -7,6 +7,8 @@ using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Net;
+
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -25,9 +27,20 @@ namespace UPTECH
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         private static extern IntPtr LoadLibrary(string lpFileName);
 
+        internal static void EnableModernTls()
+        {
+            try
+            {
+                // Enable TLS 1.2/1.1/1.0 for GitHub downloads on older .NET runtimes
+                ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072 | (SecurityProtocolType)768 | (SecurityProtocolType)192;
+            }
+            catch { }
+        }
+
         [STAThread]
         private static void Main()
         {
+            Program.EnableModernTls();
             AppDomain.CurrentDomain.AssemblyResolve += OnResolve;
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -225,12 +238,20 @@ namespace UPTECH
         {
             public string GetLatestRelease()
             {
-                using (var client = new System.Net.WebClient())
+                Program.EnableModernTls();
+                try
                 {
-                    client.Headers[System.Net.HttpRequestHeader.UserAgent] = "UPTECH-Updater";
-                    client.Headers[System.Net.HttpRequestHeader.Accept] = "application/vnd.github+json";
-                    return client.DownloadString(
-                        "https://api.github.com/repos/abdelnoraissani/UPTECH/releases/latest");
+                    using (var client = new System.Net.WebClient())
+                    {
+                        client.Encoding = Encoding.UTF8;
+                        client.Headers[System.Net.HttpRequestHeader.UserAgent] = "UPTECH-Updater";
+                        client.Headers[System.Net.HttpRequestHeader.Accept] = "application/vnd.github+json";
+                        return client.DownloadString("https://api.github.com/repos/abdelnoraissani/UPTECH/releases/latest");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new InvalidOperationException("تعذر الاتصال بخادم التحديثات. تأكد من اتصال الإنترنت ثم أعد المحاولة. (" + ex.Message + ")");
                 }
             }
 
@@ -244,15 +265,21 @@ namespace UPTECH
                 {
                     try
                     {
+                        Program.EnableModernTls();
                         using (var client = new System.Net.WebClient())
+                        {
+                            client.Headers[System.Net.HttpRequestHeader.UserAgent] = "UPTECH-Updater";
                             client.DownloadFile(url, updatePath);
+                        }
+                        if (!File.Exists(updatePath) || new FileInfo(updatePath).Length < 1000000)
+                            throw new InvalidOperationException("ملف التحديث غير مكتمل.");
                         Process.Start(new ProcessStartInfo(updatePath) { UseShellExecute = true });
                         System.Threading.Thread.Sleep(1200);
                         Environment.Exit(0);
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("تعذر تنزيل التحديث:\r\n" + ex.Message,
+                        MessageBox.Show("تعذر تنزيل التحديث:\r\n" + ex.Message + "\r\nتأكد من اتصال الإنترنت.",
                             "UPTECH", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }) { IsBackground = true }.Start();

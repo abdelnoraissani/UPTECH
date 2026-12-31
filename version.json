@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "name": "UPTECH",
   "download": "https://github.com/abdelnoraissani/UPTECH/releases/latest",
-  "releaseNotes": "إصلاح تحميل المواد الجاهزة، ومنع تجاوز المخزون، وحفظ البيع/حذف الفاتورة بشكل ذري آمن"
+  "releaseNotes": "إصلاح التحقق من التحديثات عند فشل الاتصال (TLS/شبكة) مع رسالة خطأ واضحة"
 }
